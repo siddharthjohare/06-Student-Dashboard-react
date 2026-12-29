@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Header from "./components/Header";
 import StudentForm from "./components/StudentForm";
 import StudentTable from "./components/StudentTable";
@@ -40,6 +40,8 @@ function App() {
     isError: false,
   });
 
+  const toastTimer = useRef(null); // purana timer yaad rakhne ke liye
+
   // ─── 2. LOCALSTORAGE SYNC ───
   useEffect(() => {
     localStorage.setItem("student_data", JSON.stringify(students));
@@ -48,7 +50,8 @@ function App() {
   // ─── 3. TOAST SYSTEM CONTROLLER ───
   const showNotification = (message, isError = false) => {
     setToast({ show: true, message, isError });
-    setTimeout(() => {
+    clearTimeout(toastTimer.current); // rapid clicks par purana timer cancel
+    toastTimer.current = setTimeout(() => {
       setToast({ show: false, message: "", isError: false });
     }, 2500); // Auto-hide the toast after 2.5 seconds.
   };
